@@ -6,5 +6,5 @@ def find_user(username: str) -> list[tuple]:
     connection.execute("CREATE TABLE users (username TEXT)")
     connection.execute("INSERT INTO users VALUES (?)", ("mazen-demo",))
 
-    query = f"SELECT username FROM users WHERE username = '{username}'"
-    return connection.execute(query).fetchall()
+    query = "SELECT username FROM users WHERE username = ?"
+    return connection.execute(query, (username,)).fetchall()
